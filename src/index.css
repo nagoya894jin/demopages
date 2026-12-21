@@ -1,0 +1,45 @@
+@import url('https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;1,6..96,400&family=Inter+Tight:wght@400;500;600&family=Noto+Sans+JP:wght@400;500&family=Noto+Serif+JP:wght@400;500;600&display=swap');
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Reserve the scrollbar track permanently so locking scroll (Pickup Bag drawer) never shifts page width */
+html {
+  scrollbar-gutter: stable;
+}
+
+/* Route dissolve: the outgoing snapshot stays fully opaque underneath while the
+   incoming snapshot fades in over it — the document canvas is never exposed. */
+@keyframes fold-route-dissolve-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+::view-transition-image-pair(root) {
+  isolation: auto;
+}
+
+::view-transition-old(root) {
+  animation: none;
+  opacity: 1;
+  mix-blend-mode: normal;
+}
+
+::view-transition-new(root) {
+  animation: fold-route-dissolve-in 0.55s cubic-bezier(0.33, 0, 0.2, 1) both;
+  mix-blend-mode: normal;
+}
+
+@media (max-width: 767px) {
+  ::view-transition-new(root) {
+    animation-duration: 0.45s;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
+  }
+}

@@ -1,0 +1,908 @@
+{
+  "name": "FOLD.",
+  "lang": "English",
+  "ui": {
+    "home": "Home",
+    "about": "About",
+    "services": "Services",
+    "contact": "Contact",
+    "our_services": "Our Services",
+    "learn_more": "Learn More",
+    "form_success": "Thank you — your message has been sent.",
+    "form_error": "Sorry, something went wrong. Please try again.",
+    "done_message": "Your FOLD. website is ready. Feel free to describe any changes you'd like.",
+    "skip_to_content": "Skip to main content",
+    "menu": "Menu",
+    "yes": "Yes",
+    "no": "No"
+  },
+  "formUrl": "",
+  "theme": {
+    "accent": "gold",
+    "mode": "light",
+    "style": "editorial"
+  },
+  "nap": {
+    "name": "FOLD.",
+    "phone": "(415) 555-0142",
+    "generated": {
+      "phone": "070df023"
+    }
+  },
+  "pages": [
+    {
+      "kind": "home",
+      "path": "/",
+      "title": "FOLD. — Artisan Bakery, Made in Layers",
+      "description": "FOLD. is a contemporary artisan bakery: hand-laminated pastries and naturally leavened sourdough, baked in small batches and made in layers.",
+      "types": [
+        "navbar",
+        "hero",
+        "trust",
+        "contact",
+        "features",
+        "showcase",
+        "products",
+        "menu",
+        "gallery",
+        "steps",
+        "textblock",
+        "testimonials",
+        "faq",
+        "cta",
+        "footer",
+        "stickybar"
+      ],
+      "sections": {
+        "contact": {
+          "fields": [
+            {
+              "label": "Name",
+              "placeholder": "Your name"
+            },
+            {
+              "label": "Email",
+              "placeholder": "you@example.com",
+              "type": "email"
+            },
+            {
+              "label": "Pickup date",
+              "placeholder": "Select a date",
+              "type": "date"
+            },
+            {
+              "label": "Pickup time",
+              "placeholder": "Select a time",
+              "type": "time"
+            },
+            {
+              "label": "What would you like?",
+              "placeholder": "Croissants, sourdough, a box of both…",
+              "type": "textarea"
+            }
+          ],
+          "note": "Pickup requests only — no payment is taken online. We reply within one working day.",
+          "phone": "(415) 555-0142",
+          "submit": "Send Pickup Request",
+          "subtitle": "Tell us what you'd like and when you'll collect it. We confirm every pickup request by email.",
+          "title": "Request a Pickup"
+        },
+        "cta": {
+          "button": "Order for Pickup",
+          "subtitle": "Send a pickup request and collect freshly made layers at the counter.",
+          "title": "Ready for the Next Bake?"
+        },
+        "faq": {
+          "items": [
+            {
+              "answer": "We ask for at least 24 hours so your order is laminated, proved and baked for your slot rather than taken from the shelf.",
+              "question": "How far ahead should I send a pickup request?"
+            },
+            {
+              "answer": "No — FOLD. is pickup only. You request a slot, we confirm it, and your order is packed and waiting at the counter.",
+              "question": "Do you deliver?"
+            },
+            {
+              "answer": "Not yet. The pickup drawer is a request summary; payment is settled in person when you collect.",
+              "question": "Can I pay online?"
+            },
+            {
+              "answer": "Keep it cut-side down on a board for two days, then slice and freeze. Refresh in a hot oven for five minutes.",
+              "question": "How should I store sourdough?"
+            },
+            {
+              "answer": "Yes — boxes for offices and events. Note the quantity in your request and we will confirm what the bake can cover.",
+              "question": "Do you offer anything for larger orders?"
+            }
+          ],
+          "title": "Good to Know"
+        },
+        "features": {
+          "items": [
+            {
+              "description": "Every fold by hand, every layer distinct — the quiet precision behind our pastry.",
+              "icon": "🥐",
+              "title": "Made in Layers"
+            },
+            {
+              "description": "Hand-laminated croissants and viennoiserie, baked fresh daily.",
+              "icon": "🥐",
+              "title": "Artisan Pastries"
+            },
+            {
+              "description": "Naturally leavened loaves with a crackling crust and open crumb.",
+              "icon": "🍞",
+              "title": "Sourdough Breads"
+            },
+            {
+              "description": "Stone-milled flour, cultured butter and a starter we've kept for years.",
+              "icon": "🌾",
+              "title": "Honest Ingredients"
+            },
+            {
+              "description": "Every bake shot on a dark stage — cinematic, tactile, deliberately composed.",
+              "icon": "📷",
+              "title": "Studio Photography"
+            }
+          ],
+          "layout": "bento",
+          "subtitle": "Lamination and fermentation, each given the time it deserves.",
+          "title": "Two Crafts, One Obsession"
+        },
+        "footer": {
+          "brand": "FOLD.",
+          "links": [
+            {
+              "href": "/",
+              "label": "Home"
+            },
+            {
+              "href": "/about",
+              "label": "About"
+            },
+            {
+              "href": "/services",
+              "label": "Services"
+            },
+            {
+              "href": "/contact",
+              "label": "Contact"
+            }
+          ],
+          "tagline": "Artisan bakery · made in layers."
+        },
+        "gallery": {
+          "items": [
+            {
+              "caption": "Laminated croissant under directional light"
+            },
+            {
+              "caption": "Sourdough loaf, open crumb and crackling crust"
+            },
+            {
+              "caption": "Baker hands folding dough on a floured bench"
+            }
+          ],
+          "subtitle": "Laminated layers, crackling crusts and flour-dusted hands — photographed as they are made.",
+          "title": "The Work, Close Up"
+        },
+        "hero": {
+          "eyebrow": "Artisan Bakery · Made in Layers",
+          "primaryCta": "Explore the Collection",
+          "secondaryCta": "Order for Pickup",
+          "subtitle": "Hand-laminated pastries and naturally leavened sourdough, baked in small batches on a dark studio stage — precise, tactile, quietly confident.",
+          "title": "An Art in Every Layer."
+        },
+        "menu": {
+          "categories": [
+            {
+              "items": [
+                {
+                  "description": "Hand-laminated, cultured butter",
+                  "name": "Classic Croissant",
+                  "price": "$5.50"
+                },
+                {
+                  "description": "Dark chocolate, 27 layers",
+                  "name": "Pain au Chocolat",
+                  "price": "$6.00"
+                },
+                {
+                  "description": "Caramelised, salted centre",
+                  "name": "Kouign-Amann",
+                  "price": "$6.50"
+                },
+                {
+                  "description": "Twice-baked, frangipane filled",
+                  "name": "Almond Croissant",
+                  "price": "$7.00"
+                }
+              ],
+              "name": "Pastries"
+            },
+            {
+              "items": [
+                {
+                  "description": "Naturally leavened, blistered crust",
+                  "name": "Country Sourdough",
+                  "price": "$9.00"
+                },
+                {
+                  "description": "Toasted seeds, malty crumb",
+                  "name": "Seeded Rye",
+                  "price": "$10.50"
+                },
+                {
+                  "description": "Sourdough with green olives",
+                  "name": "Olive \u0026 Rosemary",
+                  "price": "$11.00"
+                },
+                {
+                  "description": "Crackling crust, open crumb",
+                  "name": "Baguette",
+                  "price": "$6.00"
+                }
+              ],
+              "name": "Breads"
+            },
+            {
+              "items": [
+                {
+                  "description": "Four pastries, one small loaf",
+                  "name": "Morning Box",
+                  "price": "$28.00"
+                },
+                {
+                  "description": "Eight pastries for sharing",
+                  "name": "Table Box",
+                  "price": "$46.00"
+                },
+                {
+                  "description": "One loaf weekly for four weeks",
+                  "name": "Bread Subscription",
+                  "price": "$32.00"
+                }
+              ],
+              "name": "Boxes"
+            }
+          ],
+          "subtitle": "What's on the counter today — small batches, until they're gone.",
+          "title": "Signature Menu"
+        },
+        "navbar": {
+          "brand": "FOLD.",
+          "cta": "Order for Pickup",
+          "links": [
+            {
+              "href": "/",
+              "label": "Home"
+            },
+            {
+              "href": "/about",
+              "label": "About"
+            },
+            {
+              "href": "/services",
+              "label": "Services"
+            },
+            {
+              "href": "/contact",
+              "label": "Contact"
+            }
+          ]
+        },
+        "products": {
+          "items": [
+            {
+              "cta": "Add to pickup",
+              "description": "Twenty-seven butter layers, shattering crust, honeyed crumb.",
+              "icon": "🥐",
+              "name": "The Classic Croissant",
+              "price": "$5.50",
+              "tag": "Signature"
+            },
+            {
+              "cta": "Add to pickup",
+              "description": "Two batons of dark chocolate folded into laminated dough.",
+              "icon": "🥐",
+              "name": "Pain au Chocolat",
+              "price": "$6.00"
+            },
+            {
+              "cta": "Add to pickup",
+              "description": "Naturally leavened, blistered crust, open and glossy crumb.",
+              "icon": "🍞",
+              "name": "Country Sourdough",
+              "price": "$9.00"
+            },
+            {
+              "cta": "Add to pickup",
+              "description": "Dense, malty rye rolled in toasted seeds and cracked grain.",
+              "icon": "🍞",
+              "name": "Seeded Rye Loaf",
+              "price": "$10.50"
+            },
+            {
+              "cta": "Add to pickup",
+              "description": "Four pastries and one small sourdough, boxed for the table.",
+              "icon": "🥐",
+              "name": "Morning Box",
+              "price": "$28.00",
+              "tag": "Popular"
+            },
+            {
+              "cta": "Add to pickup",
+              "description": "Caramelised layers, crisp edge, soft salted centre.",
+              "icon": "🧈",
+              "name": "Kouign-Amann",
+              "price": "$6.50"
+            }
+          ],
+          "subtitle": "A tight, considered range — each piece baked to the same standard.",
+          "title": "The Collection"
+        },
+        "showcase": {
+          "items": [
+            {
+              "description": "Cold butter, long rests and careful folds create layers that shatter and then soften — never rushed, never shortcut.",
+              "icon": "🥐",
+              "points": [
+                "72-hour lamination",
+                "Cultured French butter",
+                "Baked at dawn daily"
+              ],
+              "title": "Hand-Laminated Pastries"
+            },
+            {
+              "description": "A living starter, a slow ferment and a hot stone deck give our loaves their crackling crust and open, glossy crumb.",
+              "icon": "🍞",
+              "points": [
+                "24-hour cold ferment",
+                "Stone-deck baked",
+                "Just flour, water, salt"
+              ],
+              "title": "Naturally Leavened Sourdough"
+            },
+            {
+              "description": "We shoot every product under dramatic directional light, so texture and scale read honestly before you taste them.",
+              "icon": "📷",
+              "points": [
+                "Dark-stage lighting",
+                "True texture, true scale",
+                "Editorial compositions"
+              ],
+              "title": "Studio-Composed Photography"
+            }
+          ],
+          "subtitle": "A closer look at the two things we do, and why they take time.",
+          "title": "The Craft Behind the Crumb"
+        },
+        "steps": {
+          "items": [
+            {
+              "description": "Explore pastries and sourdough, filtered by category.",
+              "title": "Browse the Collection"
+            },
+            {
+              "description": "Choose quantities and review everything in the summary drawer.",
+              "title": "Build Your Request"
+            },
+            {
+              "description": "Send your request — we confirm your time and hold your order.",
+              "title": "Request a Pickup Slot"
+            },
+            {
+              "description": "Arrive to freshly baked goods, packed and ready.",
+              "title": "Collect at the Counter"
+            }
+          ],
+          "title": "How Pickup Works"
+        },
+        "stickybar": {
+          "button": "Order for Pickup",
+          "phone": "(415) 555-0142"
+        },
+        "testimonials": {
+          "items": [
+            {
+              "name": "Maya R.",
+              "quote": "The layers on that croissant are unreal — crisp outside, almost weightless inside. Nothing else in the city comes close.",
+              "role": "Regular, Saturday pickup"
+            },
+            {
+              "name": "Daniel K.",
+              "quote": "I order the sourdough every week. The crust crackles, the crumb is open and it tastes of nothing but time and flour.",
+              "role": "Home baker"
+            },
+            {
+              "name": "Priya S.",
+              "quote": "The pickup summary makes ordering effortless. I send the request, they confirm, and it's boxed and waiting.",
+              "role": "Design studio owner"
+            },
+            {
+              "name": "Tom A.",
+              "quote": "Beautifully photographed, beautifully baked. It feels like a small studio that happens to make the best viennoiserie in town.",
+              "role": "Local food writer"
+            }
+          ],
+          "score": "4.9",
+          "summary": "860 reviews",
+          "title": "What Our Regulars Say"
+        },
+        "textblock": {
+          "body": "FOLD. is built on patience and precision. Every croissant is hand-laminated, folded and rested over days before it ever meets the oven; every sourdough loaf is naturally leavened and baked dark for a crust that crackles when you cut it. We work in small batches, in a quiet studio kitchen, with flour on the bench and nothing rushed. The result is contemporary craft you can taste in the first bite — tactile, exact and unhurried.",
+          "title": "Made in Layers, Made Slowly"
+        },
+        "trust": {
+          "items": [
+            "Baked fresh daily",
+            "Naturally leavened",
+            "★ 4.9 · 860 reviews",
+            "Small-batch crafted",
+            "No shortcuts, ever"
+          ]
+        }
+      },
+      "images": {
+        "gallery": {
+          "src": "https://readdy.ai/api/flash-image?query=artisan%20croissant%20and%20sourdough%20loaves%20in%20dramatic%20studio%20lighting%2C%20baker%20hands%20working%20dough%2C%20photo%20of:%20Laminated%20croissant%20under%20directional%20light%2C%20professional%20photography%2C%20natural%20light%2C%20high%20detail%2C%20no%20text%2C%20no%20watermark%2C%20no%20logos\u0026width=1200\u0026height=900\u0026seq=7\u0026orientation=landscape",
+          "alt": "Laminated croissant under directional light"
+        },
+        "gallery2": {
+          "src": "https://readdy.ai/api/flash-image?query=artisan%20croissant%20and%20sourdough%20loaves%20in%20dramatic%20studio%20lighting%2C%20baker%20hands%20working%20dough%2C%20photo%20of:%20Sourdough%20loaf%2C%20open%20crumb%20and%20crackling%20crust%2C%20professional%20photography%2C%20natural%20light%2C%20high%20detail%2C%20no%20text%2C%20no%20watermark%2C%20no%20logos\u0026width=1000\u0026height=800\u0026seq=8\u0026orientation=landscape",
+          "alt": "Sourdough loaf, open crumb and crackling crust"
+        },
+        "hero": {
+          "src": "https://readdy.ai/api/flash-image?query=artisan%20croissant%20and%20sourdough%20loaves%20in%20dramatic%20studio%20lighting%2C%20baker%20hands%20working%20dough%2C%20wide%20establishing%20photo%20of%20the%20business%20conveying%20Artisan%20laminated%20pastries%20and%20sourdough%2C%20professional%20photography%2C%20natural%20light%2C%20high%20detail%2C%20no%20text%2C%20no%20watermark%2C%20no%20logos%2C%20main%20subject%20placed%20in%20the%20upper%20half%20of%20the%20frame%2C%20lower%20left%20area%20calm%20and%20uncluttered%20with%20soft%20out-of-focus%20background\u0026width=1600\u0026height=900\u0026seq=1\u0026orientation=landscape",
+          "alt": "FOLD."
+        },
+        "showcase": {
+          "src": "https://readdy.ai/api/flash-image?query=artisan%20croissant%20and%20sourdough%20loaves%20in%20dramatic%20studio%20lighting%2C%20baker%20hands%20working%20dough%2C%20photo%20illustrating:%20Hand-Laminated%20Pastries%2C%20professional%20photography%2C%20natural%20light%2C%20high%20detail%2C%20no%20text%2C%20no%20watermark%2C%20no%20logos\u0026width=1000\u0026height=800\u0026seq=3\u0026orientation=landscape",
+          "alt": "Hand-Laminated Pastries"
+        },
+        "showcase2": {
+          "src": "https://readdy.ai/api/flash-image?query=artisan%20croissant%20and%20sourdough%20loaves%20in%20dramatic%20studio%20lighting%2C%20baker%20hands%20working%20dough%2C%20photo%20illustrating:%20Naturally%20Leavened%20Sourdough%2C%20professional%20photography%2C%20natural%20light%2C%20high%20detail%2C%20no%20text%2C%20no%20watermark%2C%20no%20logos\u0026width=1000\u0026height=800\u0026seq=4\u0026orientation=landscape",
+          "alt": "Naturally Leavened Sourdough"
+        },
+        "showcase3": {
+          "src": "https://readdy.ai/api/flash-image?query=artisan%20croissant%20and%20sourdough%20loaves%20in%20dramatic%20studio%20lighting%2C%20baker%20hands%20working%20dough%2C%20photo%20illustrating:%20Studio-Composed%20Photography%2C%20professional%20photography%2C%20natural%20light%2C%20high%20detail%2C%20no%20text%2C%20no%20watermark%2C%20no%20logos\u0026width=1000\u0026height=800\u0026seq=5\u0026orientation=landscape",
+          "alt": "Studio-Composed Photography"
+        },
+        "textblock": {
+          "src": "https://readdy.ai/api/flash-image?query=artisan%20croissant%20and%20sourdough%20loaves%20in%20dramatic%20studio%20lighting%2C%20baker%20hands%20working%20dough%2C%20behind%20the%20scenes%2C%20the%20team%20at%20work%2C%20candid%2C%20professional%20photography%2C%20natural%20light%2C%20high%20detail%2C%20no%20text%2C%20no%20watermark%2C%20no%20logos\u0026width=1200\u0026height=900\u0026seq=2\u0026orientation=landscape",
+          "alt": "FOLD."
+        }
+      }
+    },
+    {
+      "kind": "about",
+      "path": "/about",
+      "title": "About FOLD. — Artisan Bakery Made in Layers",
+      "description": "Meet FOLD.: a contemporary artisan bakery built on precise craft, cinematic photography and quiet confidence. Learn how we work and what we promise.",
+      "types": [
+        "navbar",
+        "hero",
+        "textblock",
+        "stats",
+        "testimonials",
+        "cta",
+        "footer",
+        "stickybar"
+      ],
+      "sections": {
+        "cta": {
+          "button": "Order for Pickup",
+          "subtitle": "Explore our collection or request a pickup — fresh from the studio bakery.",
+          "title": "Taste the Craft for Yourself"
+        },
+        "footer": {
+          "brand": "FOLD.",
+          "links": [
+            {
+              "href": "/",
+              "label": "Home"
+            },
+            {
+              "href": "/about",
+              "label": "About"
+            },
+            {
+              "href": "/services",
+              "label": "Services"
+            },
+            {
+              "href": "/contact",
+              "label": "Contact"
+            }
+          ],
+          "tagline": "Artisan bakery · made in layers."
+        },
+        "hero": {
+          "eyebrow": "Artisan Bakery · Made in Layers",
+          "primaryCta": "Explore the Collection",
+          "secondaryCta": "Order for Pickup",
+          "subtitle": "We are a contemporary artisan bakery devoted to laminated pastry and naturally leavened sourdough — precise craft, honest ingredients, quiet confidence.",
+          "title": "About FOLD.: Baked in Layers"
+        },
+        "navbar": {
+          "brand": "FOLD.",
+          "cta": "Order for Pickup",
+          "links": [
+            {
+              "href": "/",
+              "label": "Home"
+            },
+            {
+              "href": "/about",
+              "label": "About"
+            },
+            {
+              "href": "/services",
+              "label": "Services"
+            },
+            {
+              "href": "/contact",
+              "label": "Contact"
+            }
+          ]
+        },
+        "stats": {
+          "items": [
+            {
+              "label": "Years of baking",
+              "value": "12"
+            },
+            {
+              "label": "Lamination process",
+              "value": "3 days"
+            },
+            {
+              "label": "Sourdough ferment",
+              "value": "48h"
+            },
+            {
+              "label": "Made by hand",
+              "value": "100%"
+            }
+          ]
+        },
+        "stickybar": {
+          "button": "Order for Pickup",
+          "phone": "(415) 555-0142"
+        },
+        "testimonials": {
+          "items": [
+            {
+              "name": "Mara Ellis",
+              "quote": "The layers on the croissant are unreal — crisp, buttery, precise. You can taste the patience in every bite.",
+              "role": "Food writer"
+            },
+            {
+              "name": "Jonas Reed",
+              "quote": "FOLD. is the rare bakery where craft and design feel like the same thing. The sourdough has become a weekly ritual.",
+              "role": "Architect"
+            },
+            {
+              "name": "Priya Nandi",
+              "quote": "Understated, beautiful, and genuinely the best laminated pastry I have had. Quiet confidence in every layer.",
+              "role": "Regular customer"
+            }
+          ],
+          "score": "4.9",
+          "summary": "860 reviews",
+          "title": "What Our Customers Say"
+        },
+        "textblock": {
+          "body": "FOLD. began with a simple obsession: the perfect layer. Each croissant is hand-laminated over three patient days, each sourdough loaf left to rise slowly on wild yeast alone. We work in small batches, in a studio-like bakery where light, texture and timing matter as much as flavour. Nothing is rushed, nothing is hidden — every fold is deliberate, every bake is honest. This is elevated contemporary craft, made for people who taste the difference.",
+          "title": "Our Craft, Our Story"
+        }
+      },
+      "images": {
+        "textblock": {
+          "src": "https://readdy.ai/api/flash-image?query=artisan%20croissant%20and%20sourdough%20loaves%20in%20dramatic%20studio%20lighting%2C%20baker%20hands%20working%20dough%2C%20the%20team%20and%20workspace%2C%20candid%20group%20photo%2C%20professional%20photography%2C%20natural%20light%2C%20high%20detail%2C%20no%20text%2C%20no%20watermark%2C%20no%20logos\u0026width=1200\u0026height=900\u0026seq=6\u0026orientation=landscape",
+          "alt": "FOLD."
+        }
+      }
+    },
+    {
+      "kind": "services",
+      "path": "/services",
+      "title": "FOLD. — Our Services",
+      "description": "Hand-laminated pastries and naturally leavened sourdough, made in small batches. See how FOLD. bakes, how to order, and what to expect.",
+      "types": [
+        "navbar",
+        "hero",
+        "features",
+        "steps",
+        "faq",
+        "cta",
+        "footer",
+        "stickybar"
+      ],
+      "sections": {
+        "cta": {
+          "button": "Request a Pickup",
+          "subtitle": "Send a pickup request and we'll confirm your window by message.",
+          "title": "Reserve Your Bake"
+        },
+        "faq": {
+          "items": [
+            {
+              "answer": "No. It's a request — we confirm availability by message before anything is reserved for you.",
+              "question": "Is a pickup request a confirmed order?"
+            },
+            {
+              "answer": "Two days is comfortable for pastries. For larger sourdough quantities, give us three.",
+              "question": "How far ahead should I request?"
+            },
+            {
+              "answer": "We don't. Everything is collected in store so the crust stays exactly as it left the oven.",
+              "question": "Do you deliver?"
+            },
+            {
+              "answer": "Tell us when you request. We'll be honest about what our flour and butter share space with.",
+              "question": "Can you handle dietary requirements?"
+            },
+            {
+              "answer": "Message us before the day of collection and we'll move your window where we can.",
+              "question": "What if I need to change my pickup?"
+            },
+            {
+              "answer": "Yes — pastries and loaves are baked each morning. When a batch is gone, it's gone.",
+              "question": "Do you bake everything daily?"
+            }
+          ],
+          "title": "Common Questions"
+        },
+        "features": {
+          "items": [
+            {
+              "description": "Hand-laminated croissants and viennoiserie, folded and rested over three days, baked fresh each morning.",
+              "icon": "🥐",
+              "title": "Artisan Pastries"
+            },
+            {
+              "description": "Naturally leavened loaves with a crackling crust and an open, custardy crumb.",
+              "icon": "🍞",
+              "title": "Sourdough Breads"
+            },
+            {
+              "description": "Cultured butter, precise folds, controlled cold rests. Texture you can hear.",
+              "icon": "🧈",
+              "title": "Lamination Done by Hand"
+            },
+            {
+              "description": "Long, cool rises build flavour and make every loaf easier to digest.",
+              "icon": "🌾",
+              "title": "Slow Fermentation"
+            },
+            {
+              "description": "Reserve ahead, collect in store. No delivery, no checkout — just your box waiting.",
+              "icon": "📦",
+              "title": "Pickup Requests"
+            },
+            {
+              "description": "Same recipe, same timing, same standard. Craft means repeatable.",
+              "icon": "⚖️",
+              "title": "Consistent, Batch After Batch"
+            }
+          ],
+          "layout": "cards",
+          "subtitle": "Small batches, deliberate process, honest ingredients.",
+          "title": "What We Bake"
+        },
+        "footer": {
+          "brand": "FOLD.",
+          "links": [
+            {
+              "href": "/",
+              "label": "Home"
+            },
+            {
+              "href": "/about",
+              "label": "About"
+            },
+            {
+              "href": "/services",
+              "label": "Services"
+            },
+            {
+              "href": "/contact",
+              "label": "Contact"
+            }
+          ],
+          "tagline": "Artisan bakery · made in layers."
+        },
+        "hero": {
+          "eyebrow": "Services · Made in Layers",
+          "primaryCta": "Explore the Collection",
+          "secondaryCta": "Request a Pickup",
+          "subtitle": "Two disciplines, one standard: butter folded by hand, dough left to rise slowly, and nothing hurried out of the oven.",
+          "title": "Artisan Pastries \u0026 Sourdough"
+        },
+        "navbar": {
+          "brand": "FOLD.",
+          "cta": "Order for Pickup",
+          "links": [
+            {
+              "href": "/",
+              "label": "Home"
+            },
+            {
+              "href": "/about",
+              "label": "About"
+            },
+            {
+              "href": "/services",
+              "label": "Services"
+            },
+            {
+              "href": "/contact",
+              "label": "Contact"
+            }
+          ]
+        },
+        "steps": {
+          "items": [
+            {
+              "description": "Browse the collection and note what you'd like: croissants, loaves or both.",
+              "title": "Choose Your Bake"
+            },
+            {
+              "description": "Tell us the date and quantity in the summary drawer. It's a request, not a payment.",
+              "title": "Send a Pickup Request"
+            },
+            {
+              "description": "We reply with availability and your pickup window for the day.",
+              "title": "We Confirm by Message"
+            },
+            {
+              "description": "Arrive within your window. Your box is boxed, labelled and waiting.",
+              "title": "Collect in Store"
+            }
+          ],
+          "title": "How It Works"
+        },
+        "stickybar": {
+          "button": "Order for Pickup",
+          "phone": "(415) 555-0142"
+        }
+      }
+    },
+    {
+      "kind": "contact",
+      "path": "/contact",
+      "title": "Contact FOLD. — Artisan Bakery",
+      "description": "Reach FOLD. artisan bakery: send a pickup or wholesale request, call us, or find our studio and opening hours.",
+      "types": [
+        "navbar",
+        "hero",
+        "contact",
+        "map",
+        "footer",
+        "stickybar"
+      ],
+      "sections": {
+        "contact": {
+          "fields": [
+            {
+              "label": "Name",
+              "placeholder": "Your name",
+              "type": "text"
+            },
+            {
+              "label": "Email",
+              "placeholder": "you@example.com",
+              "type": "email"
+            },
+            {
+              "label": "Enquiry",
+              "options": [
+                "Pickup request",
+                "Wholesale enquiry",
+                "Custom order",
+                "Something else"
+              ],
+              "placeholder": "Choose a topic",
+              "type": "select"
+            },
+            {
+              "label": "Collection date",
+              "placeholder": "Select a date",
+              "type": "date"
+            },
+            {
+              "label": "Message",
+              "placeholder": "Loaves, pastries, quantities, anything we should know",
+              "type": "textarea"
+            }
+          ],
+          "note": "We only use your details to answer your enquiry.",
+          "phone": "(415) 555-0142",
+          "submit": "Send Message",
+          "subtitle": "Tell us what you need and when you'd like to collect it. We reply within one working day.",
+          "title": "Write to the Studio"
+        },
+        "footer": {
+          "brand": "FOLD.",
+          "links": [
+            {
+              "href": "/",
+              "label": "Home"
+            },
+            {
+              "href": "/about",
+              "label": "About"
+            },
+            {
+              "href": "/services",
+              "label": "Services"
+            },
+            {
+              "href": "/contact",
+              "label": "Contact"
+            }
+          ],
+          "tagline": "Artisan bakery · made in layers."
+        },
+        "hero": {
+          "eyebrow": "ARTISAN BAKERY · MADE IN LAYERS",
+          "primaryCta": "Send a Message",
+          "secondaryCta": "Order for Pickup",
+          "subtitle": "A question about a loaf, a pastry order for the weekend, a wholesale enquiry — write to us and we'll answer within one working day.",
+          "title": "Contact FOLD."
+        },
+        "map": {
+          "address": "218 Valencia St, San Francisco, CA",
+          "hours": [
+            {
+              "day": "Tuesday – Friday",
+              "time": "7:00 – 15:00"
+            },
+            {
+              "day": "Saturday",
+              "time": "7:00 – 16:00"
+            },
+            {
+              "day": "Sunday",
+              "time": "8:00 – 13:00"
+            },
+            {
+              "day": "Monday",
+              "time": "Closed"
+            }
+          ],
+          "note": "Pickup requests placed the day before are ready from opening.",
+          "subtitle": "Our ovens run from early morning — the counter opens at 7:00.",
+          "title": "Find the Bakery"
+        },
+        "navbar": {
+          "brand": "FOLD.",
+          "cta": "Order for Pickup",
+          "links": [
+            {
+              "href": "/",
+              "label": "Home"
+            },
+            {
+              "href": "/about",
+              "label": "About"
+            },
+            {
+              "href": "/services",
+              "label": "Services"
+            },
+            {
+              "href": "/contact",
+              "label": "Contact"
+            }
+          ]
+        },
+        "stickybar": {
+          "button": "Order for Pickup",
+          "phone": "(415) 555-0142"
+        }
+      }
+    }
+  ]
+}

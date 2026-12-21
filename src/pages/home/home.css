@@ -1,0 +1,266 @@
+.fold-home {
+  --ivory: #f5f1eb;
+  --ink: #171515;
+  --stage: #0f0e0e;
+  --grey: #8a8580;
+  --line-light: rgba(23, 21, 21, 0.14);
+  --line-dark: rgba(245, 241, 235, 0.16);
+  font-family: 'Inter Tight', 'Noto Sans JP', ui-sans-serif, system-ui, sans-serif;
+  background: var(--ivory);
+  color: var(--ink);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: clip;
+}
+
+.fold-serif {
+  font-family: 'Bodoni Moda', 'Noto Serif JP', 'Times New Roman', serif;
+  font-optical-sizing: auto;
+  letter-spacing: -0.02em;
+}
+
+.fold-shell {
+  width: 100%;
+  max-width: 1440px;
+  margin-inline: auto;
+  padding-inline: 24px;
+}
+@media (min-width: 768px) {
+  .fold-shell { padding-inline: 40px; }
+}
+@media (min-width: 1280px) {
+  .fold-shell { padding-inline: 64px; }
+}
+
+.fold-label {
+  font-size: 11px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  font-weight: 500;
+}
+
+/* Hero product: fades into the black stage so the pastry reads as an object, not a rectangle */
+/* Hero display headline (restored in R2.1 — class was referenced but never defined) */
+.fold-hero-type {
+  font-family: 'Bodoni Moda', 'Noto Serif JP', 'Times New Roman', serif;
+  font-weight: 500;
+  text-transform: uppercase;
+  font-size: clamp(64px, 11.2vw, 168px);
+  line-height: 0.88;
+  letter-spacing: -0.035em;
+  white-space: nowrap;
+  color: #F5F1EB;
+}
+.fold-hero-outline {
+  color: transparent !important;
+  -webkit-text-stroke: 1.5px #F5F1EB;
+}
+@media (max-width: 767px) {
+  .fold-hero-type { font-size: clamp(48px, 14vw, 96px); line-height: 0.9; }
+  .fold-hero-outline { -webkit-text-stroke-width: 1px; }
+}
+
+.fold-hero-product { }
+/* Soft dark halo travelling with the croissant: fades the headline behind it, like the old black-stage photo edge */
+.fold-hero-halo {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  /* closest-side: the ellipse fully fades out before it reaches the box edge, so no rectangle clipping */
+  background: radial-gradient(closest-side at 50% 52%, rgba(15, 14, 14, 0.8) 0%, rgba(15, 14, 14, 0.62) 40%, rgba(15, 14, 14, 0.28) 70%, rgba(15, 14, 14, 0.08) 88%, rgba(15, 14, 14, 0) 98%);
+}
+
+/* Hero croissant drop: falls in from above, lands with a soft bounce */
+/* Real gravity: accelerate all the way down (ease-in), hit, squash,
+   then each bounce decelerates up (ease-out) and accelerates down (ease-in),
+   with bounce heights shrinking roughly by energy loss. */
+@keyframes fold-drop {
+  0% { transform: translate3d(0, -120vh, 0) rotate(-24deg) scale(1, 1); animation-timing-function: cubic-bezier(0.5, 0, 1, 0.6); }
+  /* Impact (crumb burst fires here): no rebound, only a near-invisible compression that relaxes back */
+  52% { transform: translate3d(0, 0, 0) rotate(2deg) scale(1, 1); animation-timing-function: cubic-bezier(0.2, 0.7, 0.3, 1); }
+  57% { transform: translate3d(0, 0, 0) rotate(0.8deg) scale(1.018, 0.982); animation-timing-function: cubic-bezier(0.33, 0, 0.2, 1); }
+  100% { transform: translate3d(0, 0, 0) rotate(0deg) scale(1, 1); }
+}
+.fold-hero-drop {
+  transform-origin: 50% 85%;
+  transform: translate3d(0, -120vh, 0);
+  will-change: transform;
+}
+/* Drop only starts once the croissant photo has actually loaded */
+[data-hero-ready='true'] .fold-hero-drop { animation: fold-drop 1.6s linear 0.3s both; }
+/* Crumbs: lifted so they read clearly against the black stage */
+.fold-crumb { filter: brightness(1.35) saturate(1.2) contrast(1.1); }
+
+/* Headline enters from the sides once the croissant drop (0.3s + 1.6s) has finished */
+@keyframes fold-line-left {
+  0% { transform: translate3d(-110vw, 0, 0); opacity: 0; }
+  100% { transform: translate3d(0, 0, 0); opacity: 1; }
+}
+@keyframes fold-line-right {
+  0% { transform: translate3d(110vw, 0, 0); opacity: 0; }
+  100% { transform: translate3d(0, 0, 0); opacity: 1; }
+}
+/* Hidden until the drop animation has really ended (data-hero-lines is set on its animationend) */
+/* Diffuse heat vapor: one field masked to the croissant's traced upper silhouette (box x 4–96%, y -16–60%).
+   Two seamless noise tiles scroll upward at different speeds/scales, so shapes keep re-forming. */
+.fold-vapor {
+  position: absolute;
+  left: 4%;
+  width: 92%;
+  top: -16%;
+  height: 76%;
+  overflow: hidden;
+  pointer-events: none;
+  -webkit-mask-image: var(--vapor-mask);
+  mask-image: var(--vapor-mask);
+  -webkit-mask-size: 100% 100%;
+  mask-size: 100% 100%;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  opacity: 0;
+  mix-blend-mode: screen;
+  animation: fold-vapor-in 2.4s cubic-bezier(0.33, 0, 0.2, 1) forwards;
+}
+/* Entrance: rises out of the pastry while fading in */
+@keyframes fold-vapor-in {
+  0% { opacity: 0; transform: translate3d(0, 28px, 0); }
+  100% { opacity: 0.45; transform: translate3d(0, 0, 0); }
+}
+.fold-vapor-sway { position: absolute; inset: 0; animation-name: fold-vapor-sway; }
+/* Breathing lives on the inner layers so it never fights the entrance */
+.fold-vapor-sway-a > .fold-vapor-field,
+.fold-vapor-sway-b > .fold-vapor-field { filter: brightness(1.15); }
+@keyframes fold-vapor-breathe { 0%, 100% { opacity: 1; } 50% { opacity: 0.78; } }
+.fold-vapor-field {
+  position: absolute;
+  left: -6%;
+  right: -6%;
+  top: 0;
+  height: calc(100% + var(--tile));
+  background-repeat: repeat;
+  background-size: var(--tile) var(--tile);
+  will-change: transform;
+}
+.fold-vapor-a { --tile: 420px; animation: fold-vapor-rise 7.4s linear infinite; }
+.fold-vapor-b { --tile: 300px; transform: scaleX(-1); animation: fold-vapor-rise-flip 5.6s linear infinite; opacity: 0.8; }
+@keyframes fold-vapor-rise { from { transform: translate3d(0, 0, 0); } to { transform: translate3d(0, calc(-1 * var(--tile)), 0); } }
+@keyframes fold-vapor-rise-flip { from { transform: translate3d(0, 0, 0) scaleX(-1); } to { transform: translate3d(0, calc(-1 * var(--tile)), 0) scaleX(-1); } }
+/* Slow lateral convection drift, offset between layers */
+.fold-vapor-sway-a { animation: fold-vapor-sway 8.6s ease-in-out infinite alternate, fold-vapor-breathe 7.2s ease-in-out infinite; }
+.fold-vapor-sway-b { animation: fold-vapor-sway 6.3s ease-in-out -3s infinite alternate-reverse, fold-vapor-breathe 5.9s ease-in-out -2s infinite; }
+@keyframes fold-vapor-sway { from { transform: translate3d(-10px, 0, 0); } to { transform: translate3d(12px, 0, 0); } }
+[data-steam='paused'].fold-vapor,
+[data-steam='paused'] .fold-vapor-sway,
+[data-steam='paused'] .fold-vapor-field { animation-play-state: paused; }
+@media (max-width: 767px) {
+  .fold-vapor { animation-name: fold-vapor-in-m; }
+  @keyframes fold-vapor-in-m { 0% { opacity: 0; transform: translate3d(0, 18px, 0); } 100% { opacity: 0.32; transform: translate3d(0, 0, 0); } }
+  .fold-vapor-a { --tile: 240px; }
+  .fold-vapor-sway-b { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .fold-vapor { display: none; }
+  .fold-hero-glow { animation: none !important; }
+}
+
+/* Warm "fresh from the oven" glow behind the croissant, breathing after it settles */
+.fold-hero-glow {
+  position: absolute;
+  left: 18%;
+  right: 18%;
+  top: 26%;
+  bottom: 22%;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(255, 170, 70, 0.55), rgba(255, 140, 40, 0.22) 55%, rgba(255, 120, 30, 0) 100%);
+  filter: blur(28px);
+  mix-blend-mode: screen;
+  opacity: 0;
+  transition: opacity 1.4s ease;
+  pointer-events: none;
+}
+@keyframes fold-glow-breathe {
+  0%, 100% { opacity: 0.55; transform: scale(1); }
+  50% { opacity: 0.8; transform: scale(1.05); }
+}
+.fold-hero-glow[data-glow='on'] { opacity: 0.6; animation: fold-glow-breathe 4.5s ease-in-out 1.4s infinite; }
+.fold-hero-product[data-warm] { filter: brightness(1.08) saturate(1.1); }
+
+/* Dim bakery scene: kept dark so steam (screen blend), crumbs and headline still read */
+.fold-hero-scene img { filter: saturate(1.05) brightness(1.05); object-position: 57% 75%; }
+.fold-hero-scene-shade {
+  background:
+    radial-gradient(ellipse 80% 70% at 57% 55%, rgba(15, 14, 14, 0), rgba(15, 14, 14, 0.35) 100%),
+    linear-gradient(to bottom, rgba(15, 14, 14, 0.3), rgba(15, 14, 14, 0.05) 45%, rgba(15, 14, 14, 0.45));
+}
+.fold-hero-shell-front { position: relative; z-index: 1; }
+
+/* Wooden board the croissant lands on (stays put while the croissant scroll-falls) */
+.fold-hero-tray {
+  position: absolute;
+  left: 12%;
+  right: 12%;
+  top: 55%;
+  height: 38%;
+  opacity: 0;
+  transform: translate3d(0, 12px, 0);
+  transition: opacity 0.9s ease, transform 0.9s ease;
+}
+[data-hero-ready='true'] .fold-hero-tray { opacity: 1; transform: translate3d(0, 0, 0); }
+
+/* Contact shadow: grows as the croissant nears the board, breathes with each bounce */
+.fold-hero-shadow {
+  position: absolute;
+  left: 10%;
+  right: 10%;
+  top: 77%;
+  height: 12%;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(0, 0, 0, 0.75), rgba(0, 0, 0, 0));
+  filter: blur(10px);
+  opacity: 0;
+}
+@keyframes fold-shadow {
+  0% { opacity: 0; transform: scale(0.4); animation-timing-function: cubic-bezier(0.5, 0, 1, 0.6); }
+  52% { opacity: 1; transform: scale(1.04); animation-timing-function: cubic-bezier(0.33, 0, 0.2, 1); }
+  100% { opacity: 0.9; transform: scale(1); }
+}
+[data-hero-ready='true'] .fold-hero-shadow { animation: fold-shadow 1.6s linear 0.3s both; }
+@media (prefers-reduced-motion: reduce) {
+  .fold-hero-shadow, [data-hero-ready='true'] .fold-hero-shadow { animation: none; opacity: 0.9; }
+}
+
+/* Hidden until the GSAP hero timeline slides them in (inline styles override this) */
+[data-hero-line] { opacity: 0; }
+[data-hero-lines='true'] [data-hero-line] { opacity: 1; }
+@media (prefers-reduced-motion: reduce) {
+  [data-hero-line] { opacity: 1; }
+}
+.fold-hero-fall { will-change: transform; transform-origin: 50% 50%; }
+@media (prefers-reduced-motion: reduce) {
+  .fold-hero-drop, [data-hero-ready='true'] .fold-hero-drop { animation: none; transform: none; }
+}
+
+.fold-link {
+  background-image: linear-gradient(currentColor, currentColor);
+  background-size: 100% 1px;
+  background-position: 0 100%;
+  background-repeat: no-repeat;
+  padding-bottom: 2px;
+  transition: background-size 0.3s ease;
+}
+.fold-link:hover { background-size: 0 1px; background-position: 100% 100%; }
+
+.fold-img-hover { transition: transform 0.9s cubic-bezier(0.2, 0.7, 0.2, 1); }
+.group:hover .fold-img-hover { transform: scale(1.025); }
+
+.fold-home a:focus-visible,
+.fold-home button:focus-visible {
+  outline: 1px solid currentColor;
+  outline-offset: 4px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fold-img-hover, .fold-link { transition: none; }
+}
+
+.fold-noscroll::-webkit-scrollbar { display: none; }
+.fold-noscroll { scrollbar-width: none; }
