@@ -32,7 +32,7 @@ export default function SectionHero() {
       </div>
 
       {/* Right-side stack: tag + 3D bag */}
-      <div className="absolute top-24 right-6 md:right-12 lg:right-16 z-50 hidden md:flex flex-col items-end gap-8">
+      <div className="absolute top-24 right-6 md:right-12 lg:right-[max(4rem,calc(45vw-29rem))] z-50 hidden md:flex flex-col items-end gap-8">
         <div className="rotate-[-6deg]">
           <div className="font-display text-6xl lg:text-8xl text-spray/90 leading-none animate-flicker">
             TOKYO
