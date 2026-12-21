@@ -1,0 +1,24 @@
+name: Import images
+on:
+  push:
+    branches: [import-images]
+permissions:
+  contents: write
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - run: |
+          mkdir -p bakery/public/images
+          fail=0
+          while IFS= read -r u; do
+            curl -fsS --retry 3 -o "bakery/public/images/${u##*/}" "$u" || { echo "NG $u"; fail=1; }
+          done < image-urls.txt
+          file bakery/public/images/* | head -60
+          [ "$fail" = 0 ]
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add bakery/public/images
+          git commit -m "Import images"
+          git push
