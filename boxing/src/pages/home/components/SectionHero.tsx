@@ -1,8 +1,18 @@
+import { useSyncExternalStore } from "react";
 import { Link } from "react-router-dom";
 import BoxingBag3D from "./BoxingBag3D";
 import HideOnError from "@/components/feature/HideOnError";
 
+// 3Dは重いので、PC用とスマホ用のどちらか片方だけを動かす(768px は Tailwind の md と同じ)
+const wide = window.matchMedia("(min-width: 768px)");
+const watchWide = (onChange: () => void) => {
+  wide.addEventListener("change", onChange);
+  return () => wide.removeEventListener("change", onChange);
+};
+
 export default function SectionHero() {
+  const isWide = useSyncExternalStore(watchWide, () => wide.matches);
+
   return (
     <section
       id="hero"
@@ -32,9 +42,11 @@ export default function SectionHero() {
           </div>
         </div>
 
-        <HideOnError>
-          <BoxingBag3D />
-        </HideOnError>
+        {isWide && (
+          <HideOnError>
+            <BoxingBag3D className="-mt-8 md:w-[32rem] md:h-[50rem] lg:w-[36rem] lg:h-[56rem]" />
+          </HideOnError>
+        )}
       </div>
 
       {/* Vertical marker line */}
@@ -62,6 +74,13 @@ export default function SectionHero() {
           <p className="mt-5 font-mono text-[11px] md:text-xs tracking-[0.28em] text-spray/85">
             東京の夜に、拳で名を書け。
           </p>
+
+          {/* スマホ用のサンドバッグ */}
+          {!isWide && (
+            <HideOnError>
+              <BoxingBag3D className="mt-2 mb-8 h-[24rem]" />
+            </HideOnError>
+          )}
 
           <p className="mt-6 max-w-xl text-bone/80 text-base md:text-lg leading-relaxed">
             渋谷の地下、スプレーで埋まった壁とリングが並ぶボクシングジム。手ぶらで来て、グローブを借りて、19時には街でいちばんうるさい場所になります。

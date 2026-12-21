@@ -196,7 +196,7 @@ function BagWithKick({
    Main export — clickable wrapper
    ================================================================ */
 
-export default function BoxingBag3D() {
+export default function BoxingBag3D({ className }: { className: string }) {
   const [targetRotation, setTargetRotation] = useState(0);
   const { kickRef, triggerKick } = useKickPhysics();
 
@@ -233,7 +233,7 @@ export default function BoxingBag3D() {
 
   return (
     <div
-      className="relative -mt-8 w-96 h-[40rem] md:w-[32rem] md:h-[50rem] lg:w-[36rem] lg:h-[56rem] cursor-pointer select-none"
+      className={`relative cursor-pointer select-none ${className}`}
       onClick={handleKick}
       onTouchStart={handleKick}
       title="タップでサンドバッグを打つ"
@@ -242,6 +242,7 @@ export default function BoxingBag3D() {
       <div className="absolute inset-0 rounded-full bg-spray/8 blur-3xl scale-90 pointer-events-none" />
 
       <Canvas
+        resize={{ offsetSize: true }}
         camera={{ position: [0, 0, 3.8], fov: 50 }}
         gl={{
           alpha: true,
@@ -255,7 +256,7 @@ export default function BoxingBag3D() {
       </Canvas>
 
       {/* Subtle tap hint */}
-      <div className="absolute bottom-4 left-1/2 -translate-x-1/2 font-mono text-[10px] tracking-widest text-spray/40 pointer-events-none animate-pulse">
+      <div className="absolute bottom-0 md:bottom-4 left-1/2 -translate-x-1/2 font-mono text-xs md:text-[10px] tracking-widest text-bone md:text-spray/40 pointer-events-none animate-pulse">
         タップでパンチ
       </div>
     </div>
