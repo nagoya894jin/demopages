@@ -1,18 +1,21 @@
 import { useEffect, useRef, useState } from "react";
-import { Link, useNavigate } from "react-router-dom";
+import { Link, useLocation, useNavigate } from "react-router-dom";
 import { navLinks } from "@/mocks/landing";
 import { useAuth } from "@/hooks/useAuth";
 
 export default function Navbar() {
   const navigate = useNavigate();
   const { user, signOut } = useAuth();
-  const [scrolled, setScrolled] = useState(false);
+  // 写真の上に重なるのはトップだけ。ほかのページは背景が明るいので、最初から濃い文字にする。
+  const onHome = useLocation().pathname === "/";
+  const [pageScrolled, setPageScrolled] = useState(false);
+  const scrolled = pageScrolled || !onHome;
   const [open, setOpen] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
   const menuRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 24);
+    const onScroll = () => setPageScrolled(window.scrollY > 24);
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
@@ -71,8 +74,8 @@ export default function Navbar() {
         <ul className="hidden md:flex items-center gap-9">
           {navLinks.map((l) => (
             <li key={l.href}>
-              <a
-                href={l.href}
+              <Link
+                to={`/${l.href}`}
                 className={`text-sm font-medium transition-colors whitespace-nowrap ${
                   scrolled
                     ? "text-foreground-700 hover:text-primary-600"
@@ -80,7 +83,7 @@ export default function Navbar() {
                 }`}
               >
                 {l.label}
-              </a>
+              </Link>
             </li>
           ))}
         </ul>
@@ -204,14 +207,14 @@ export default function Navbar() {
       {open && (
         <div className="md:hidden bg-background-50 border-t border-background-200 px-4 py-6 space-y-4">
           {navLinks.map((l) => (
-            <a
+            <Link
               key={l.href}
-              href={l.href}
+              to={`/${l.href}`}
               onClick={() => setOpen(false)}
               className="block text-foreground-800 font-medium"
             >
               {l.label}
-            </a>
+            </Link>
           ))}
           {user ? (
             <>
