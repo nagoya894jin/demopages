@@ -11,14 +11,11 @@ jobs:
     steps:
       - uses: actions/checkout@v7
       - run: |
-          mkdir -p cleaning/public/images
-          fail=0
-          while read -r name u; do
-            curl -fsSL --retry 3 --max-time 60 -o "cleaning/public/images/${name}.jpg" "$u" || { echo "NG $name"; fail=1; }
-          done < image-urls.txt
+          git clone -q --depth 1 https://github.com/nagoya894jin/boxing src-repo
+          rc=0; python3 import.py || rc=$?
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add cleaning/public/images
-          git commit -m "Import cleaning images"
+          git add boxing
+          git commit -m "Import boxing data and images"
           git push
-          [ "$fail" = 0 ]
+          exit $rc
