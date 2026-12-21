@@ -1,0 +1,87 @@
+# main に push されるたびに、全デモを組み立てて GitHub Pages に公開する
+#
+#   index.html        … デモ一覧
+#   <フォルダ>/       … デモ1つ。フォルダ名がそのまま URL になる
+#     package.json がある(Readdy製など) → ビルドして公開
+#     index.html だけ(普通のHTML)       → そのまま公開
+name: Deploy to GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+
+      - name: Build
+        run: |
+          # Readdy がリポジトリ直下に push すると一覧ページが上書きされるので、公開せずに止める
+          if [ -f package.json ]; then
+            echo "::error::リポジトリ直下に package.json があります。デモは bakery/ のようなフォルダに入れてください。"
+            exit 1
+          fi
+
+          ROOT="/${GITHUB_REPOSITORY#*/}/"
+          APPS=""
+          rm -rf _site
+          mkdir _site
+          cp index.html _site/
+
+          for page in */index.html; do
+            dir="${page%/index.html}"
+            [ "$dir" = "_site" ] && continue
+            echo "== ${dir}"
+            if [ -f "${dir}/package.json" ]; then
+              (cd "$dir" && npm install --no-audit --no-fund && BASE_PATH="${ROOT}${dir}/" npm run build -- --outDir out)
+              cp -r "${dir}/out" "_site/${dir}"
+              APPS="${APPS} ${dir}"
+            else
+              cp -r "$dir" "_site/${dir}"
+            fi
+          done
+
+          # 見つからない URL の行き先。
+          # ビルドしたデモの下層ページ(bakery/collection など)ならそのデモを表示し、それ以外は一覧へ移動する
+          cat > _site/404.html <<HTML
+          <!doctype html><html lang="ja"><head><meta charset="UTF-8"><title>読み込み中</title></head><body><script>
+          var root = "${ROOT}", apps = "${APPS}".split(" ");
+          var dir = location.pathname.slice(root.length).split("/")[0];
+          if (location.pathname.indexOf(root) === 0 && dir && apps.indexOf(dir) >= 0) {
+            fetch(root + dir + "/").then(function (r) { if (!r.ok) throw 0; return r.text(); }).then(function (html) {
+              document.open(); document.write(html); document.close();
+            }).catch(function () { location.replace(root); });
+          } else { location.replace(root); }
+          </script></body></html>
+          HTML
+
+          # noindex(検索に出さない指定)が無いページには入れる
+          find _site -name '*.html' | while IFS= read -r f; do
+            grep -qi 'name="robots"' "$f" || sed -i '0,/<head>/s|<head>|<head><meta name="robots" content="noindex">|' "$f"
+          done
+
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: _site
+
+      - id: deployment
+        uses: actions/deploy-pages@v5
