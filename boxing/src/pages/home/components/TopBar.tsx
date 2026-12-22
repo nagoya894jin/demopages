@@ -1,6 +1,9 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 
+// デモ一覧(このデモの1つ上の階層)。例: /demopages/boxing/ → /demopages/
+const DEMO_LIST_URL = __BASE_PATH__.replace(/[^/]+\/$/, "");
+
 export default function TopBar() {
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
@@ -26,6 +29,13 @@ export default function TopBar() {
             <span className="font-sans text-[10px] tracking-widest text-bone/50">ボクシング</span>
           </Link>
         </h1>
+
+        <a
+          href={DEMO_LIST_URL}
+          className="inline-flex items-center gap-1 h-11 ml-auto mr-2 md:mr-0 lg:ml-0 font-sans text-xs text-bone underline underline-offset-4 hover:text-spray transition-colors cursor-pointer whitespace-nowrap"
+        >
+          <i className="hidden sm:inline ri-arrow-left-line" aria-hidden="true" /> デモ一覧へ戻る
+        </a>
 
         {/* Off-grid: nav pushed hard right, asymmetric */}
         <nav className="hidden md:flex items-center gap-8 ml-auto mr-6">
