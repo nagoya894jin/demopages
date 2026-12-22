@@ -11,14 +11,14 @@ jobs:
     steps:
       - uses: actions/checkout@v7
       - run: |
-          mkdir -p factory/public/images
+          mkdir -p manufacturing/public/images
           fail=0
           while read -r name u; do
-            curl -fsSL --retry 3 --max-time 120 -o "factory/public/images/${name}" "$u" || { echo "NG $name"; fail=1; }
+            curl -fsSL --retry 3 --max-time 120 -o "manufacturing/public/images/${name}" "$u" || { echo "NG $name"; fail=1; }
           done < image-urls.txt
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add factory/public/images
-          git commit -m "Import factory images"
+          git add manufacturing/public/images
+          git commit -m "Import manufacturing images"
           git push
           [ "$fail" = 0 ]
